@@ -6,12 +6,11 @@
   "packages": [
     "git:github.com/maxedapps/pi-docparser",
     "npm:pi-web-access",
-    "npm:pi-subagents",
-    "npm:pi-context-view",
-    "npm:pi-gauge"
+    "npm:pi-subagents"
   ],
   "theme": "dark",
   "hideThinkingBlock": false,
+  "httpIdleTimeoutMs": 0,
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/maxedapps/pi-docparser\",\"scope\":\"user\"}": "4.0.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.46.0",
