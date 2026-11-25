@@ -11,7 +11,8 @@ description: Ask the user what they would like to know about the code repository
 
 ## Report structure
 
-Write the report so it reads as one connected story, not a list of file notes. Order matters:
+Write the report so it reads as one connected story, not a list of file notes.
+Order matters:
 
 1. **TLDR** — 2-3 short paragraphs answering the question directly. End with 3-5 bullet
    "key ideas" that capture the design in one line each (e.g. naming the core abstractions,
@@ -34,6 +35,9 @@ Write the report so it reads as one connected story, not a list of file notes. O
 6. **End-to-end sequence** — one final ASCII sequence diagram tracing the whole scenario
    across all major components, closing the loop from the opening diagram.
 
+## Presentation
+- use skill visual-explainer
+
 ## Voice and concision
 
 - Every section should earn its place: if a detail doesn't serve the user's question, cut it.
@@ -52,3 +56,4 @@ Write the report so it reads as one connected story, not a list of file notes. O
 - All code blocks that have code snippets need to reference the file and the lines within
   that snippet (e.g. `// agent-loop.ts:120-145` in the block or immediately above it).
 - within text sections only the end of a sentance should carry a new line
+- refer back to AGENTS.md file for how to ensure you are writing concise content

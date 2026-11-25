@@ -6,7 +6,7 @@
       "apiKey": "$OPENROUTER_API_KEY"
     },
     "evil_hal": {
-      "name": "llama.cpp on hal",
+      "name": "evil hal",
       "baseUrl": "http://hal:8000/v1",
       "api": "openai-completions",
       "apiKey": "none",
@@ -16,6 +16,28 @@
           "name": "Qwen3.8 27B (GGUF UD-Q8_K_XL, ROCm/HIP)",
           "reasoning": true,
           "input": ["text"],
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "contextWindow": 262144,
+          "maxTokens": 49152,
+          "compat": {
+            "thinkingFormat": "qwen-chat-template",
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true
+          }
+        }
+      ]
+    },
+    "little_hal": {
+      "name": "little hal",
+      "baseUrl": "http://hal:8004/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "qwen3.5-4b",
+          "name": "Qwen3.5 4B (GGUF Q4_K)",
+          "reasoning": true,
+          "input": ["text", "image"],
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
           "contextWindow": 262144,
           "maxTokens": 16384,

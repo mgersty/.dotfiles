@@ -1,7 +1,7 @@
 theme=Adventure
 background-blur=false
 background-opacity=1
-font-size=14
+font-size=12
 mouse-scroll-multiplier=0.6
 window-padding-x=10
 window-padding-y=10
