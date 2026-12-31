@@ -53,6 +53,11 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 -- vim.cmd.colorscheme("material-darker")
 -- vim.cmd.colorscheme("iceberg")
 
+-- COMMENTS
+vim.api.nvim_set_hl(0, "@comment", { fg = "#8A8A8A", italic = false })
+vim.api.nvim_set_hl(0, "@comment.documentation", { fg = "#8A8A8A", italic = false })
+
+
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
 vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })

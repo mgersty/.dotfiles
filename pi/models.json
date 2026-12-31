@@ -27,8 +27,8 @@
         }
       ]
     },
-    "little_hal": {
-      "name": "little hal",
+    "hal_qwen35": {
+      "name": "llama.cpp on hal (Qwen3.5 4B)",
       "baseUrl": "http://hal:8004/v1",
       "api": "openai-completions",
       "apiKey": "none",
@@ -49,6 +49,28 @@
         }
       ]
     },
+    "evil_hal": {
+      "name": "evil hal",
+      "baseUrl": "http://hal:8006/v1",
+      "api": "openai-completions",
+      "apiKey": "sk-strata-RRhUO1JiCuXnBrgxFAGle7GeixC2lqF6",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B (GGUF UD-Q8_K_XL, ROCm/HIP, MTP)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "contextWindow": 262144,
+          "maxTokens": 49152,
+          "compat": {
+            "thinkingFormat": "qwen-chat-template",
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true
+          }
+        }
+      ]
+    },
     "hal_thinkingcap": {
       "name": "ThinkingCap-Qwen3.8-27B on hal (Q8_0, ROCm/HIP, MTP)",
       "baseUrl": "http://hal:8010/v1",
@@ -58,6 +80,28 @@
         {
           "id": "thinkingcap-27b",
           "name": "ThinkingCap Qwen3.8 27B (GGUF Q8_0, ROCm/HIP, MTP)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "contextWindow": 262144,
+          "maxTokens": 16384,
+          "compat": {
+            "thinkingFormat": "qwen-chat-template",
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true
+          }
+        }
+      ]
+    },
+    "hal_inkling": {
+      "name": "Inkling-2-Mini on hal (UD-Q4_K_XL, ROCm/HIP)",
+      "baseUrl": "http://hal:8005/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "inkling-2-mini",
+          "name": "Inkling-2-Mini (GGUF UD-Q4_K_XL, ROCm/HIP)",
           "reasoning": true,
           "input": ["text", "image"],
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },

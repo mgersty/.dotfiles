@@ -1,0 +1,4 @@
+{
+	"timeoutMs": 5400000,
+	"checkpointBeforeDeadlineMs": 600000
+}
