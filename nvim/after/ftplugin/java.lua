@@ -17,7 +17,7 @@ local function format_code()
 
     if filetype == "java" or filename:match("%.java$") then
         if filename == "" then
-            print("Save the file first before formatting Python")
+            print("Save the file first before formatting Java")
             return
         end
         local idea_cmd = "idea format -allowDefaults " .. vim.fn.shellescape(filename)
@@ -62,9 +62,9 @@ local function java_home_from_executable(java)
     return vim.fn.isdirectory(home) == 1 and home or nil
 end
 
--- The installed JDTLS snapshot requires Java 25. Prefer an explicit JDTLS_JAVA_HOME,
--- then JAVA_HOME, then the newest installed /usr/lib/jvm JDK (the shell's PATH
--- may intentionally select an older JDK for project builds).
+-- The installed JDTLS snapshot (1.65.0) runs on Java 27. Prefer an explicit
+-- JDTLS_JAVA_HOME, then JAVA_HOME, then the newest installed /usr/lib/jvm JDK
+-- (the shell's PATH may intentionally select an older JDK for project builds).
 local function jdtls_java_home()
     for _, candidate in ipairs({ os.getenv("JDTLS_JAVA_HOME"), os.getenv("JAVA_HOME") }) do
         if candidate and candidate ~= "" and vim.fn.isdirectory(candidate) == 1 then
@@ -72,7 +72,8 @@ local function jdtls_java_home()
         end
     end
 
-    local jvm_dirs = vim.fn.glob("/usr/lib/jvm/java-*-openjdk-*", true, true)
+    -- Match both Arch (java-27-openjdk) and Debian/Ubuntu (java-27-openjdk-1.y.z) naming.
+    local jvm_dirs = vim.fn.glob("/usr/lib/jvm/java-*", true, true)
     table.sort(jvm_dirs, function(a, b)
         local av = tonumber(a:match("java%-(%d+)") or "0")
         local bv = tonumber(b:match("java%-(%d+)") or "0")
@@ -89,21 +90,53 @@ end
 
 local DEFAULT_JDK_PATH = jdtls_java_home()
 
--- Helidon 27.x builds at <version.java>26</version.java>. JAVA26_HOME is
--- optional; projects that need Java 26 can set it without changing this file.
-local JDK26_PATH = os.getenv("JAVA26_HOME") or ""
+-- Derive a JDK's major version: prefer the directory name (java-27-openjdk),
+-- else ask the JVM itself.
+local function jdk_major_version(path)
+    local from_dir = tonumber(path:match("java%-(%d+)"))
+    if from_dir then
+        return from_dir
+    end
+    local out = vim.fn.system({ path .. "/bin/java", "-version" })
+    return tonumber(out:match('version "?(%d+)'))
+end
 
+-- Register every installed JDK (plus any JAVA<N>_HOME overrides, e.g.
+-- JAVA26_HOME for Helidon projects that build at <version.java>26) as a jdtls
+-- runtime, named after the JDK's actual version so name and path can't drift.
 local function java_runtimes()
-    local runtimes = {}
-    for _, rt in ipairs({ { "JavaSE-21", DEFAULT_JDK_PATH }, { "JavaSE-26", JDK26_PATH } }) do
-        if vim.fn.isdirectory(rt[2]) == 1 then
-            table.insert(runtimes, { name = rt[1], path = rt[2] })
+    local runtimes, seen = {}, {}
+    local function add(path)
+        if path == nil or path == "" or vim.fn.isdirectory(path) ~= 1 then
+            return
+        end
+        local major = jdk_major_version(path)
+        if not major or seen[major] then
+            return
+        end
+        seen[major] = true
+        table.insert(runtimes, { name = "JavaSE-" .. major, path = path })
+    end
+
+    for _, dir in ipairs(vim.fn.glob("/usr/lib/jvm/java-*", true, true)) do
+        if vim.fn.isdirectory(dir .. "/bin") == 1 then
+            add(dir)
         end
     end
+    add(DEFAULT_JDK_PATH)
+    for name, value in pairs(vim.fn.environ()) do
+        if name:match("^JAVA%d+_HOME$") then
+            add(value)
+        end
+    end
+
+    table.sort(runtimes, function(a, b)
+        return a.name < b.name
+    end)
     return runtimes
 end
 
-local JDTLS_PATH = HOME .. "/.local/share/language.servers/jdtls"
+local JDTLS_PATH = HOME .. "/.local/share/language.servers/java/jdtls"
 local JDTLS_LAUNCHER_PATH = vim.fn.glob(JDTLS_PATH .. "/plugins/org.eclipse.equinox.launcher_*.jar", true, false)
 local JDTLS_DEPENDENCIES_DIR = HOME .. "/.dotfiles/nvim/jdtls_dependencies"
 
