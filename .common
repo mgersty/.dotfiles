@@ -6,7 +6,7 @@ if [[ "$(uname -s)" == "Linux" ]]; then
   linux_os=0
 fi
 
-# ==========================================
+# ===================8=======================
 # OH MY ZSHELL SETUP
 # ==========================================
 ZSH_THEME="robbyrussell"
@@ -21,7 +21,7 @@ export SLUMBER_CONFIG_PATH=$HOME/.dotfiles/slumber/config.yml
 export PI_CODING_AGENT_DIR="$HOME/.dotfiles/pi"
 export PERSONAL_NOTES_HOME=$HOME/personal.notes
 export AWS_PAGER="jq"
-export JAVA_HOME='/usr/lib/jvm/java-21-openjdk'
+export JAVA_HOME='/usr/lib/jvm/java-27-openjdk'
 export PATH=$JAVA_HOME/bin:$PATH
 
 # ==========================================
